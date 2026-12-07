@@ -4,12 +4,12 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:8788"
 ]);
 const MAX_HTML = 900_000;
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 
 function cors(origin) {
   return {
     "Access-Control-Allow-Origin": ALLOWED_ORIGINS.has(origin) ? origin : "https://cicangeorgealin.github.io",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin"
   };
@@ -101,6 +101,16 @@ export default {
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(origin), "Access-Control-Max-Age": "86400" } });
     const path = new URL(request.url).pathname;
+    if (path === "/" && request.method === "GET") {
+      return json({
+        ok: true,
+        service: "CICAN WEBSTUDIO AI redesign engine",
+        status: "online",
+        health: "/health",
+        analysis: "/api/analyze",
+        message: "Backend is online. Use the CICAN WEBSTUDIO website to submit a public business homepage for redesign."
+      }, 200, origin);
+    }
     if (path === "/health" && request.method === "GET") return json({ ok: true, service: "CICAN WEBSTUDIO AI redesign engine", model: MODEL }, 200, origin);
     if (path !== "/api/analyze" || request.method !== "POST") return json({ error: "Not found." }, 404, origin);
     if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed." }, 403, origin);
