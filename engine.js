@@ -137,7 +137,8 @@ const CICAN_AI_ENDPOINT = "";
     window.CICAN_WEBSTUDIO_ANALYSIS = analysis;
   }
 
-  form.addEventListener("submit", async () => {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const thisRequest = ++requestNumber;
     let url;
     try { url = safeUrl(input.value.trim()); }
@@ -176,6 +177,8 @@ const CICAN_AI_ENDPOINT = "";
 
   document.querySelectorAll("[data-style],[data-color]").forEach(control => {
     control.addEventListener("click", () => {
+      const selector = control.hasAttribute("data-style") ? "[data-style]" : "[data-color]";
+      document.querySelectorAll(selector).forEach(item => item.setAttribute("aria-pressed", String(item === control)));
       if (latest) render(latest);
     });
   });
