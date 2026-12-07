@@ -1,8 +1,8 @@
 # CICAN WEBSTUDIO
 
-**Before. After. Wow.**
+**From overlooked. To unforgettable.**
 
-A Dublin-based digital presence studio concept. The website is deliberately visual-first: a simple before-and-after concept, minimal copy, vibrant colour and one clear enquiry action.
+CICAN WEBSTUDIO is an independent Dublin-based studio helping businesses improve their websites and digital presence through clear design, mobile-first experiences and stronger business information.
 
 ## Website
 
@@ -12,28 +12,44 @@ https://cicangeorgealin.github.io/cican-webstudio/
 
 CICAN GEORGE ALIN
 
+## Services
+
+- Bespoke landing pages and business websites
+- Google Business Profile and local presence support
+- AI search readiness and structured business information
+
+## Starting prices
+
+| Package | Starting price |
+|---|---:|
+| Landing Page | €650 |
+| Business Website (up to 5 pages) | €1,490 |
+| Growth Website (up to 8 pages) | €2,490 |
+
+Prices are indicative starting prices. Final scope and quotation are agreed in writing. Domain and third-party fees, paid media, complex integrations and ongoing support are separate unless explicitly included. VAT is handled as applicable. Search rankings, enquiries and sales are never guaranteed.
+
 ## Technology
 
 - HTML, CSS and vanilla JavaScript
-- Responsive, static website
-- Hosted with GitHub Pages
+- Responsive static website
+- GitHub Pages hosting
 
 ## Visual concept and image credits
 
-The comparison uses illustrative café photographs to communicate the feeling of a stronger first impression. They are not photographs of the same premises, not a real client transformation and not evidence of business results.
+The homepage comparison uses illustrative café photographs to communicate the impact of design. They are not photographs of the same premises, not a real client transformation and not evidence of business results.
 
 - Before image: Meruyert Gonullu, Pexels — https://www.pexels.com/photo/opened-window-of-cafe-with-old-interior-6151961/
 - After image: Julen Rey Azcona, Unsplash — https://unsplash.com/photos/sunlight-streams-into-a-modern-cafe-interior-U_lZQfczRRw
 
-## Publishing
+## Prospect concept previews
 
-In the repository, open **Settings → Pages** and choose **Deploy from a branch**, then select `main` and `/(root)`, and save. GitHub Pages publishes the root `index.html` from the selected branch.
+Individual prospect concepts may be stored in `/demos/`. Each must be clearly labelled as an independent illustrative preview, use only appropriately sourced public business information, and must not expose confidential information. A public preview is not private simply because it has a no-index instruction.
 
 ## Before public launch
 
-- Replace the placeholder email action with a verified business contact address or enquiry form.
+- Add and test the official CICAN business email or chosen enquiry channel.
+- Confirm the final package scope, delivery timelines, payment milestones and any maintenance terms.
+- Test the published website and image assets on real mobile and desktop browsers.
 - Add genuine client work only with permission.
-- Confirm service scope and pricing.
-- Test the published site and both external image URLs on mobile and desktop.
 
-No ranking guarantees, fabricated testimonials or unsupported performance claims are used.
+No fabricated case studies, testimonials or ranking guarantees are used.
