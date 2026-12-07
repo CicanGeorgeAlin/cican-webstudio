@@ -170,7 +170,7 @@ const CICAN_AI_ENDPOINT = "";
     } finally {
       if (thisRequest === requestNumber) {
         button.disabled = false;
-        button.textContent = "CREATE MY PREVIEW ↗";
+        button.textContent = "REVEAL MY WEBSITE'S POTENTIAL ↗";
       }
     }
   });
