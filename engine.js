@@ -11,6 +11,7 @@ const CICAN_AI_ENDPOINT = "";
   const status = document.getElementById("status");
   const label = document.getElementById("previewLabel");
   const button = form.querySelector('button[type="submit"]');
+  const requestButton = document.getElementById("request");
   const styles = { studio: "Creative Studio", editorial: "Editorial", future: "Future", luxe: "Luxury" };
   const colours = { lime: "#b4ff55", blue: "#597dff", coral: "#ff6d79", violet: "#b18aff" };
   let latest = null;
@@ -74,6 +75,7 @@ const CICAN_AI_ENDPOINT = "";
       </section>`;
     label.textContent = "AI REDESIGN · " + (styles[style] || "CUSTOM") + " · " + colour.toUpperCase();
     latest = analysis;
+    if (requestButton) requestButton.disabled = false;
     window.CICAN_WEBSTUDIO_ANALYSIS = analysis;
   }
 
@@ -83,7 +85,7 @@ const CICAN_AI_ENDPOINT = "";
     try { url = safeUrl(input.value.trim()); }
     catch (error) { status.textContent = error.message; return; }
     if (!CICAN_AI_ENDPOINT) {
-      status.textContent = "Visual concept mode is working. Connect the secure AI Worker endpoint to analyse the actual website.";
+      status.textContent = "Secure website analysis is not connected yet. Your link has not been analysed; the personalised preview will activate when the private AI engine is deployed.";
       return;
     }
     button.disabled = true;
