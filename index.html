@@ -40,4 +40,4 @@ luxe:["A SIGNATURE EXPERIENCE",["Distinctive","by","<em>design.</em>"],"Quiet co
 function refresh(){if(concept){try{make();}catch(e){status.textContent=e.message;}}}
 form.addEventListener("submit",e=>{e.preventDefault();status.textContent="";try{make();}catch(err){status.textContent=err.message;input.focus();}});
 request.addEventListener("click",()=>{if(!concept)return;const brief="I'd like CICAN WEBSTUDIO to build a website inspired by my concept.\nCurrent website: "+concept.url+"\nBusiness: "+concept.name+"\nDesign direction: "+concept.style+"\nAccent colour: "+concept.color+"\nPlease advise on the best package and next steps.";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(brief).then(()=>{request.textContent="PROJECT BRIEF COPIED ✓";status.textContent="Project brief copied. Include it with your enquiry.";}).catch(()=>status.textContent=brief);}else status.textContent=brief;});
-</script></body></html>
+</script><script src="engine.js" defer></script></body></html>
