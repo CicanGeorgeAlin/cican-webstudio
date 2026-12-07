@@ -71,7 +71,7 @@ async function inspectSite(url) {
       }
     },
     text(chunk) {
-      const value = chunk.text.replace(/\\s+/g, " ").trim();
+      const value = chunk.text.replace(/\s+/g, " ").trim();
       if (!value || extracted.skip) return;
       if (extracted.titleDepth && extracted.title.length < 180) extracted.title += " " + value;
       if (extracted.headingStack.length) {
