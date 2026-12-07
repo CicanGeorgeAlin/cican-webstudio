@@ -1,7 +1,7 @@
 // CICAN WEBSTUDIO AI redesign client.
 // Set this to the deployed Worker endpoint, e.g.
 // https://cican-webstudio-ai.<account>.workers.dev/api/analyze
-const CICAN_AI_ENDPOINT = "";
+const CICAN_AI_ENDPOINT = "https://cican-webstudio-ai.george-cican.workers.dev/api/analyze";
 
 (() => {
   const form = document.getElementById("builderForm");
