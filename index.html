@@ -125,6 +125,53 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 }
 @media(prefers-reduced-motion:reduce){.service:hover{transform:none}}
 
+
+/* Portfolio proof: one fictional business, two distinct website experiences */
+.browser-bar{height:30px;position:absolute;z-index:4;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#12111b;color:#a8a4b7;font:9px "DM Sans",sans-serif;letter-spacing:.5px;border-bottom:1px solid #ffffff18}
+.browser-dots{display:flex;gap:4px}.browser-dots i{width:6px;height:6px;border-radius:50%;background:#ff657a}.browser-dots i:nth-child(2){background:#ffd45e}.browser-dots i:nth-child(3){background:#8be38c}
+.panel.before{background:#e8e4dc;color:#27252a}
+.mock-old{position:absolute;inset:30px 0 0;background:#f3f0e9;color:#29262a;padding:20px 19px 16px}
+.mock-old nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d6d0c6;padding-bottom:13px;font:700 8px "DM Sans";letter-spacing:.4px}
+.mock-old nav span{font-size:6px;color:#77716d}
+.old-content{padding-top:32px;max-width:290px;margin:auto}
+.old-kicker{font-size:7px;letter-spacing:1.6px;color:#8b7967;font-weight:800}
+.old-content h3{font:700 clamp(29px,4vw,47px)/.98 Georgia,serif;letter-spacing:-1.8px;margin:12px 0;color:#29262a}
+.old-content p{font:10px/1.7 Georgia,serif;color:#77716d;max-width:245px}
+.old-content button{margin-top:7px;padding:10px 15px;border:0;background:#9c8b78;color:#fff;font-size:7px;letter-spacing:1px}
+.old-photo{height:95px;margin-top:22px;background:linear-gradient(130deg,#d4c9b8,#b8aa98 55%,#e0d9ce);display:flex;align-items:end;padding:10px;color:#fff;font-size:7px;letter-spacing:1px}
+.old-content small{display:block;margin-top:11px;color:#999;font-size:6px}
+.mock-caption{position:absolute;z-index:3;left:18px;right:18px;bottom:15px;padding:14px;background:#17151dcc;color:white;backdrop-filter:blur(8px)}
+.mock-caption strong{display:block;font:800 21px "Bricolage Grotesque";letter-spacing:-.7px}
+.mock-caption span{display:block;font-size:9px;color:#d0ccda;margin-top:4px}
+.panel.after{background:#11101b}
+.panel.after>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(1.35) contrast(1.08) brightness(.75)}
+.panel.after:after{background:linear-gradient(90deg,#0909129c 0%,#09091225 100%),linear-gradient(0deg,#090912a8,transparent 35%,#09091222)}
+.mock-new{position:absolute;z-index:2;inset:30px 0 0;color:#fff;padding:19px 20px 15px;display:flex;flex-direction:column}
+.mock-new nav{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff50;padding-bottom:12px}
+.mock-new nav b{font:800 15px "Bricolage Grotesque";letter-spacing:-.7px}
+.mock-new nav b span{font:600 7px "DM Sans";vertical-align:top;margin-left:2px}
+.mock-new nav>span{font-size:6px;font-weight:800;letter-spacing:.5px;color:#fff}
+.mock-new nav button{border:1px solid #ffffffb0;background:#dfff55;color:#14121b;padding:8px 9px;font-size:6px;font-weight:900;letter-spacing:.5px}
+.new-content{margin:auto 0;max-width:330px;padding:18px 0 30px}
+.new-kicker{font-size:7px;font-weight:900;letter-spacing:1.8px;color:#dfff55}
+.new-content h3{font:800 clamp(43px,6.3vw,75px)/.83 "Bricolage Grotesque";letter-spacing:-.075em;margin:15px 0}
+.new-content h3 em{font-style:normal;color:#dfff55}
+.new-content p{font-size:10px;line-height:1.6;max-width:220px;color:#f0eafa}
+.new-content button{margin-top:9px;background:#fff;color:#16131e;border:0;padding:12px 14px;font-size:7px;font-weight:900;letter-spacing:.8px}
+.new-foot{display:flex;justify-content:space-between;gap:10px;font-size:6px;font-weight:800;letter-spacing:.8px;color:#fff}
+.panel.after .tag{z-index:5}
+.panel.before .tag{z-index:5}
+@media(max-width:620px){
+ .mock-old{padding:16px 13px}
+ .mock-old nav span{font-size:5px}
+ .old-content{padding-top:25px}
+ .old-photo{height:76px}
+ .mock-caption{bottom:12px;padding:11px}
+ .mock-new{padding:14px 13px}
+ .mock-new nav>span{font-size:5px}
+ .mock-new nav b{font-size:13px}
+ .new-content h3{font-size:clamp(42px,12vw,61px)}
+}
 </style>
 </head>
 <body>
@@ -135,9 +182,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <div class="compare-wrap" aria-label="Illustrative before and after website transformation">
 <div class="compare-head"><span class="compare-label">THE TRANSFORMATION STUDIO</span><div class="view-switch" role="group" aria-label="Choose comparison view"><button class="active" type="button" data-view="both" aria-pressed="true">BOTH</button><button type="button" data-view="before" aria-pressed="false">BEFORE</button><button type="button" data-view="after" aria-pressed="false">AFTER</button></div></div>
 <div class="visuals" id="visuals">
-<article class="panel before" id="beforePanel"><img src="https://images.pexels.com/photos/6151961/pexels-photo-6151961.jpeg?auto=compress&dpr=1&h=900&w=1400" alt="A subdued café interior used as an illustrative before-design image" width="1400" height="900" fetchpriority="high" decoding="async"><span class="tag">BEFORE</span><div class="photo-caption"><strong>Lost in the noise.</strong><span>Generic. Forgettable. Easy to pass by.</span></div></article>
-<article class="panel after" id="afterPanel"><img src="https://images.unsplash.com/photo-1770816307611-4147a8be5d2b?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2200" alt="A vibrant modern café interior with colorful accents and pendant lights, used as an illustrative after-design image" width="1600" height="1000" loading="lazy" decoding="async"><span class="tag">AFTER</span><div class="photo-caption"><strong>Built to<br>stand out.</strong><span>Distinctive design. A clearer story.</span></div></article>
-</div><div class="concept-note"><span>ILLUSTRATIVE DESIGN CONCEPT · NOT A CLIENT CASE STUDY</span><span>A VISUAL CONCEPT BY CICAN WEBSTUDIO</span></div>
+<article class="panel before" id="beforePanel"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>morrowcoffee.ie</span><span>•••</span></div><div class="mock-old"><nav><b>MORROW COFFEE</b><span>HOME&nbsp;&nbsp; ABOUT&nbsp;&nbsp; MENU&nbsp;&nbsp; CONTACT</span></nav><div class="old-content"><div class="old-kicker">WELCOME TO OUR CAFE</div><h3>Good coffee<br>every day.</h3><p>We serve coffee and food in our local cafe. Visit us today to see our menu and find out more about our business.</p><button type="button" tabindex="-1">READ MORE</button><div class="old-photo"><span>OUR COFFEE · OUR PLACE</span></div><small>© MORROW COFFEE 2026</small></div></div><span class="tag">BEFORE</span><div class="mock-caption"><strong>Hard to remember.</strong><span>A generic page. No clear reason to choose it.</span></div></article>
+<article class="panel after" id="afterPanel"><img src="https://images.unsplash.com/photo-1770816307611-4147a8be5d2b?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2200" alt="Atmospheric café photography in a fictional premium Morrow Coffee website concept" width="1600" height="1000" fetchpriority="high" decoding="async"><div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>morrowcoffee.ie</span><span>↗</span></div><div class="mock-new"><nav><b>MORROW<span>®</span></b><span>THE MENU&nbsp;&nbsp; OUR STORY&nbsp;&nbsp; FIND US</span><button type="button" tabindex="-1">VISIT US ↗</button></nav><div class="new-content"><div class="new-kicker">GOOD DAYS START HERE · DUBLIN</div><h3>Make room<br>for <em>good.</em></h3><p>Beautiful coffee. Thoughtful food. A little moment that's all yours.</p><button type="button" tabindex="-1">FIND YOUR TABLE ↗</button></div><div class="new-foot"><span>01 — COFFEE, MADE WITH CARE</span><span>SCROLL TO DISCOVER ↓</span></div></div><span class="tag">AFTER</span></article>
+</div><div class="concept-note"><span>FICTIONAL BUSINESS CONCEPT · NOT A CLIENT PROJECT</span><span>ONE BRAND · TWO DESIGN DIRECTIONS</span></div>
 </div>
 <div class="hero-action-row"><div class="hero-statement">We transform how people <span>see your business.</span></div><a class="btn" href="#contact">LET'S BUILD YOUR AFTER <span>↗</span></a></div>
 </div></section>
