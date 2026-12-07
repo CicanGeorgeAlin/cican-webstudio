@@ -137,6 +137,36 @@ const CICAN_AI_ENDPOINT = "https://cican-webstudio-ai.george-cican.workers.dev/a
     window.CICAN_WEBSTUDIO_ANALYSIS = analysis;
   }
 
+  if (requestButton) {
+    requestButton.textContent = "COPY REDESIGN BRIEF ↗";
+    requestButton.addEventListener("click", async () => {
+      if (!latest) return;
+      const style = document.querySelector("[data-style][aria-pressed=true]")?.dataset.style || "studio";
+      const colour = document.querySelector("[data-color][aria-pressed=true]")?.dataset.color || "lime";
+      const brief = [
+        "CICAN WEBSTUDIO — REDESIGN REQUEST",
+        "",
+        "Business: " + (latest.businessName || "Not identified"),
+        "Current website: " + (latest.source?.url || "Not supplied"),
+        "Design direction: " + (styles[style] || style),
+        "Accent colour: " + colour,
+        "",
+        "Analysis summary:",
+        latest.summary || "See the redesign concept.",
+        "",
+        "Recommended improvements:",
+        ...(Array.isArray(latest.recommendations) ? latest.recommendations.map((item, index) => (index + 1) + ". " + item) : []),
+        "",
+        "I would like to discuss turning this concept into a complete, working website."
+      ].join("\\n");
+      try {
+        await navigator.clipboard.writeText(brief);
+        status.textContent = "Redesign brief copied. Paste it into a message to CICAN to request the build.";
+      } catch {
+        status.textContent = "Clipboard access was blocked. Please copy the website address and business name to contact CICAN.";
+      }
+    });
+  }
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const thisRequest = ++requestNumber;
@@ -166,7 +196,7 @@ const CICAN_AI_ENDPOINT = "https://cican-webstudio-ai.george-cican.workers.dev/a
       render(data.analysis);
       status.textContent = "Website analysed. Your tailored AI redesign concept is ready — change the style or colour to explore.";
     } catch (error) {
-      if (thisRequest === requestNumber) status.textContent = error.message || "Could not reach the AI engine. Your visual concept is still available.";
+      if (thisRequest === requestNumber) status.textContent = error.message || "Could not reach the AI engine. No new redesign was generated; please try again.";
     } finally {
       if (thisRequest === requestNumber) {
         button.disabled = false;
