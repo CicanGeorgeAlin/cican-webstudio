@@ -73,6 +73,7 @@ async function inspectSite(url) {
     text(chunk) {
       const value = chunk.text.replace(/\\s+/g, " ").trim();
       if (!value || extracted.skip) return;
+      if (extracted.titleDepth && extracted.title.length < 180) extracted.title += " " + value;
       if (extracted.headingStack.length) {
         const current = extracted.headingStack[extracted.headingStack.length - 1];
         if (current.text.length < 180) current.text += " " + value;
