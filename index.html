@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff9f2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#090912">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="CICAN WEBSTUDIO creates distinctive websites and stronger local digital presence for ambitious businesses in Dublin and beyond.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CICAN WEBSTUDIO — Make your business unforgettable.">
@@ -36,18 +36,107 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:850px){.hero-top{display:block}.hero-intro{margin-top:16px;max-width:510px}.services,.price-grid{grid-template-columns:1fr 1fr}.price-card.featured{transform:none}.process-grid{grid-template-columns:1fr 1fr}.why-grid{gap:25px}.faq{gap:25px}}
 @media(max-width:620px){.shell{width:calc(100% - 28px)}header{height:66px}.nav-links{gap:10px}.nav-links a:not(.nav-cta){display:none}.hero{padding:38px 0 20px}.hero h1{font-size:clamp(45px,12vw,68px);letter-spacing:-3px}.hero-intro{font-size:12px}.compare-wrap{padding:9px;border-radius:8px}.compare-head{align-items:flex-start;flex-direction:column;padding:7px 5px 11px}.view-switch{width:100%}.view-switch button{flex:1;padding:9px 5px}.visuals{grid-template-columns:1fr;gap:8px}.panel{height:clamp(300px,88vw,420px)}.concept-note{font-size:8px;line-height:1.4}.hero-action-row{padding:26px 0 48px;display:block}.hero-statement{font-size:27px}.hero-action-row .btn{margin-top:20px;width:100%;min-height:52px}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:15px}.section h2{font-size:42px}.services,.price-grid,.process-grid{grid-template-columns:1fr}.service{min-height:0}.service h3{margin-top:24px}.price-card{min-height:0}.band-row{display:block}.band-items{margin-top:15px;gap:13px}.why-grid,.faq{grid-template-columns:1fr;gap:22px}.why-art{min-height:230px}.contact-grid{display:block}.contact-grid .btn{margin-top:25px;width:100%}.foot{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* CICAN FUTURE / ART DIRECTION */
+:root{--ink:#f5f2ff;--paper:#090912;--blue:#8b65ff;--coral:#ff5b76;--lime:#dfff55;--lav:#19162b;--muted:#aaa6bb;--line:#28263b;--white:#141421}
+html{background:var(--paper)}
+body{background:radial-gradient(ellipse at 12% 9%,#39206455 0,transparent 32%),radial-gradient(ellipse at 92% 23%,#073b6650 0,transparent 29%),var(--paper);color:var(--ink)}
+header{background:#090912d9;border-color:#ffffff16}
+.brand{color:#fff}.brand span{color:var(--lime)}
+.nav-links{color:#e5e0f3}.nav-cta{background:var(--lime);color:#11101a;box-shadow:0 0 25px #dfff5540}
+.nav-cta:hover{box-shadow:0 0 32px #dfff5570}
+.hero{padding-top:76px}
+.eyebrow,.kicker{color:var(--lime)}
+.hero h1{font-size:clamp(54px,8.5vw,112px);letter-spacing:-.075em;line-height:.86;max-width:1000px}
+.hero h1 .pop{background:linear-gradient(100deg,#ff6686 0%,#b07bff 45%,#69dcff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 25px #a16dff35)}
+.hero-intro{color:#bcb7cc}
+.compare-wrap{padding:17px;background:linear-gradient(145deg,#19172a,#0d0d18 65%,#21132a);border:1px solid #ffffff20;box-shadow:0 35px 100px #0009,0 0 55px #825cff20;position:relative;overflow:hidden}
+.compare-wrap:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#8c68ff18,transparent 35%,#55dfff10 75%,transparent);z-index:0}
+.compare-head,.visuals,.concept-note{position:relative;z-index:1}
+.compare-label{color:#e9e4fa;letter-spacing:2.8px}
+.view-switch button{border-color:#ffffff38;color:#e8e4f3;background:#ffffff08}
+.view-switch button.active{background:var(--lime);border-color:var(--lime);color:#101018;box-shadow:0 0 20px #dfff5545}
+.visuals{gap:13px}
+.panel{height:clamp(350px,48vw,570px);border:1px solid #ffffff25;border-radius:5px;box-shadow:0 14px 35px #0007}
+.panel img{transition:transform .9s cubic-bezier(.16,1,.3,1),filter .7s}
+.panel.before img{filter:grayscale(.72) saturate(.4) contrast(.9) brightness(.53)}
+.panel.after img{filter:saturate(1.48) contrast(1.08) brightness(1.03)}
+.panel.before:after{background:linear-gradient(180deg,#0b0b16a8,transparent 32%,#0b0b16a0),linear-gradient(90deg,#09091235,#09091205)}
+.panel.after:after{background:linear-gradient(135deg,#7e47ff36,transparent 35%,#1bd5ed28 75%,#ff4e8d25),linear-gradient(180deg,#09091222,transparent 40%,#0909127a)}
+.panel.after{box-shadow:inset 0 0 0 1px #ffffff50,0 0 34px #875cff27}
+.panel.after:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;border:1px solid #d5c8ff55;box-shadow:inset 0 0 70px #815cff28}
+.tag{border-radius:2px;letter-spacing:2.5px}
+.before .tag{background:#d7d4df;color:#1a1822}
+.after .tag{background:var(--lime);color:#111018;box-shadow:0 0 24px #dfff5570}
+.photo-caption strong{font-size:clamp(27px,3.8vw,48px);letter-spacing:-.055em}
+.concept-note{color:#a7a1b7}
+.hero-action-row{border-color:var(--line)}
+.hero-statement{color:#f5f2ff}.hero-statement span{color:#8f78ff}
+.btn{background:linear-gradient(100deg,#8a62ff,#6a6bff);box-shadow:5px 5px 0 var(--coral);border:1px solid #ffffff25}
+.btn.dark{background:#f5f2ff;color:#11101a;box-shadow:5px 5px 0 var(--lime)}
+.btn.light{background:#fff;color:#111}
+.section{color:var(--ink)}
+.section-head p{color:var(--muted)}
+.services{gap:15px}
+.service{background:linear-gradient(145deg,#171626,#10101b);border:1px solid #ffffff16;box-shadow:0 14px 36px #0003;transition:transform .25s,border-color .25s,box-shadow .25s}
+.service:hover{transform:translateY(-6px);border-color:#9678ff8a;box-shadow:0 22px 45px #0006,0 0 25px #8b65ff18}
+.service:after{opacity:.55;filter:blur(1px)}
+.service .num{color:var(--lime)}
+.service h3{color:#fff}
+.service p{color:#aaa6bb}
+.service .mini-link{color:#b9a5ff}
+.band{background:linear-gradient(100deg,#201a39,#14273a);border-block:1px solid #ffffff14}
+.band-lead{color:#fff}.band-items{color:#d8d2eb}.band-items span:before{color:var(--lime)}
+.pricing{background:radial-gradient(ellipse at 50% 0%,#31205a 0,transparent 55%),#080810}
+.pricing .section-head p{color:#bcb7cc}
+.price-card{background:linear-gradient(150deg,#1b1a2a,#11111d);border-color:#ffffff1e}
+.price-card.featured{background:linear-gradient(145deg,#6243d5,#39247c 75%,#251a4c);border-color:#a88cff;box-shadow:0 22px 70px #6b49db55,0 0 0 1px #ffffff20}
+.price-tag{color:var(--lime)}
+.price-card h3{color:#fff}
+.price-desc,.price-card ul{color:#c8c3d6}
+.price-card ul{border-color:#ffffff25}
+.price-card .btn{background:var(--lime);color:#101018;box-shadow:0 0 25px #dfff5533}
+.pricing-note{color:#a9a4b9}
+.step{border-color:#9271ff}
+.step h3{color:#fff}.step p{color:#aaa6bb}
+.why{background:radial-gradient(circle at 90% 15%,#6434a84d,transparent 35%),linear-gradient(120deg,#1b1830,#101722)}
+.why-copy p{color:#c2bdd0}
+.why-art{background:linear-gradient(135deg,#ff5b76,#a64fff 54%,#365cff);box-shadow:0 20px 60px #0005;min-height:360px}
+.why-art:before,.why-art:after{border-color:#ffffff80}
+.why-art strong{filter:drop-shadow(0 5px 20px #32144a55)}
+.faq-list details{border-color:#ffffff20}
+.faq-list summary{color:#f5f2ff}
+.faq-list p{color:#aaa6bb}
+.contact{background:radial-gradient(ellipse at 85% 20%,#b75cff 0,transparent 35%),linear-gradient(110deg,#3b2a9d,#315cff 65%,#184e9c)}
+.contact .kicker{color:var(--lime)}
+.contact p{color:#e5e2ff}
+.contact .btn{background:var(--lime);color:#101018;box-shadow:5px 5px 0 #11101a}
+footer{background:#07070d;color:#817d91;border-top:1px solid #ffffff12}
+.foot strong{color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+::selection{background:var(--lime);color:#11101a}
+@media(max-width:620px){
+ .hero{padding-top:48px}
+ .hero h1{font-size:clamp(49px,13vw,76px);letter-spacing:-.07em}
+ .compare-wrap{padding:10px}
+ .panel{height:clamp(310px,95vw,440px)}
+ .why-art{min-height:250px}
+ .section h2{letter-spacing:-.065em}
+}
+@media(prefers-reduced-motion:reduce){.service:hover{transform:none}}
+
 </style>
 </head>
 <body>
 <header><div class="shell nav"><a class="brand" href="#top" aria-label="CICAN WEBSTUDIO home">CICAN<span>.</span><small>WEBSTUDIO</small></a><nav class="nav-links" aria-label="Main navigation"><a href="#services">SERVICES</a><a href="#pricing">PRICING</a><a href="#process">HOW IT WORKS</a><a class="nav-cta" href="#contact">LET'S TALK ↗</a></nav></div></header>
 <main id="top">
 <section class="hero"><div class="shell">
-<div class="hero-top"><div><div class="eyebrow">A LITTLE MAKEOVER FOR YOUR ONLINE PRESENCE</div><h1>From overlooked.<br>To <span class="pop">unforgettable.</span></h1></div><p class="hero-intro">We turn your online first impression into something people notice, understand and remember. Thoughtful design, clear messaging and a stronger digital presence.</p></div>
+<div class="hero-top"><div><div class="eyebrow">DIGITAL DESIGN WITH A LITTLE MORE ATTITUDE</div><h1>From overlooked.<br>To <span class="pop">unforgettable.</span></h1></div><p class="hero-intro">We turn your online first impression into something people notice, understand and remember. Art direction, sharp digital experiences and a stronger presence — built to make people stop and look.</p></div>
 <div class="compare-wrap" aria-label="Illustrative before and after website transformation">
-<div class="compare-head"><span class="compare-label">THE BEFORE / AFTER EFFECT</span><div class="view-switch" role="group" aria-label="Choose comparison view"><button class="active" type="button" data-view="both" aria-pressed="true">BOTH</button><button type="button" data-view="before" aria-pressed="false">BEFORE</button><button type="button" data-view="after" aria-pressed="false">AFTER</button></div></div>
+<div class="compare-head"><span class="compare-label">THE TRANSFORMATION STUDIO</span><div class="view-switch" role="group" aria-label="Choose comparison view"><button class="active" type="button" data-view="both" aria-pressed="true">BOTH</button><button type="button" data-view="before" aria-pressed="false">BEFORE</button><button type="button" data-view="after" aria-pressed="false">AFTER</button></div></div>
 <div class="visuals" id="visuals">
-<article class="panel before" id="beforePanel"><img src="https://images.pexels.com/photos/6151961/pexels-photo-6151961.jpeg?auto=compress&dpr=1&h=900&w=1400" alt="A subdued café interior used as an illustrative before-design image" width="1400" height="900" fetchpriority="high" decoding="async"><span class="tag">BEFORE</span><div class="photo-caption"><strong>Easy to overlook.</strong><span>A first impression that gets lost.</span></div></article>
-<article class="panel after" id="afterPanel"><img src="https://images.unsplash.com/photo-1770816307611-4147a8be5d2b?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2200" alt="A vibrant modern café interior with colorful accents and pendant lights, used as an illustrative after-design image" width="1600" height="1000" loading="lazy" decoding="async"><span class="tag">AFTER</span><div class="photo-caption"><strong>Impossible to<br>ignore.</strong><span>A first impression that stays with you.</span></div></article>
+<article class="panel before" id="beforePanel"><img src="https://images.pexels.com/photos/6151961/pexels-photo-6151961.jpeg?auto=compress&dpr=1&h=900&w=1400" alt="A subdued café interior used as an illustrative before-design image" width="1400" height="900" fetchpriority="high" decoding="async"><span class="tag">BEFORE</span><div class="photo-caption"><strong>Lost in the noise.</strong><span>Generic. Forgettable. Easy to pass by.</span></div></article>
+<article class="panel after" id="afterPanel"><img src="https://images.unsplash.com/photo-1770816307611-4147a8be5d2b?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2200" alt="A vibrant modern café interior with colorful accents and pendant lights, used as an illustrative after-design image" width="1600" height="1000" loading="lazy" decoding="async"><span class="tag">AFTER</span><div class="photo-caption"><strong>Built to<br>stand out.</strong><span>Distinctive design. A clearer story.</span></div></article>
 </div><div class="concept-note"><span>ILLUSTRATIVE DESIGN CONCEPT · NOT A CLIENT CASE STUDY</span><span>A VISUAL CONCEPT BY CICAN WEBSTUDIO</span></div>
 </div>
 <div class="hero-action-row"><div class="hero-statement">We transform how people <span>see your business.</span></div><a class="btn" href="#contact">LET'S BUILD YOUR AFTER <span>↗</span></a></div>
@@ -57,7 +146,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <article class="service"><span class="num">02 / LOCAL PRESENCE</span><h3>Be easier to find nearby.</h3><p>Improve the clarity and completeness of your Google Business Profile and the local information customers rely on.</p><a class="mini-link" href="#pricing">EXPLORE VISIBILITY SUPPORT ↗</a></article>
 <article class="service"><span class="num">03 / AI SEARCH READINESS</span><h3>Ready for how people search.</h3><p>Structure useful business information so search engines and AI-powered discovery tools can better understand what you offer.</p><a class="mini-link" href="#pricing">LET'S DISCUSS YOUR GOALS ↗</a></article>
 </div></div></section>
-<section class="band"><div class="shell band-row"><div class="band-lead">Small business. Big first impression.</div><div class="band-items"><span>DESIGNED FOR MOBILE</span><span>BUILT AROUND YOUR BUSINESS</span><span>NO MADE-UP PROMISES</span></div></div></section>
+<section class="band"><div class="shell band-row"><div class="band-lead">BOLD IDEAS. BETTER FIRST IMPRESSIONS.</div><div class="band-items"><span>DESIGNED FOR MOBILE</span><span>BUILT AROUND YOUR BUSINESS</span><span>NO MADE-UP PROMISES</span></div></div></section>
 <section class="section pricing" id="pricing"><div class="shell"><div class="section-head"><div><div class="kicker">Straightforward starting prices</div><h2>A good place<br>to start.</h2></div><p>Clear starting packages for businesses ready to improve their online presence. Every project is scoped with you before work begins.</p></div>
 <div class="price-grid">
 <article class="price-card"><div class="price-tag">START SMALL</div><h3>Landing Page</h3><div class="price">€650 <small>from</small></div><p class="price-desc">One focused page to introduce your business and turn visits into enquiries.</p><ul><li>One custom-designed page</li><li>Responsive mobile layout</li><li>Clear calls to action</li><li>Contact links and enquiry route</li><li>Basic on-page SEO setup</li></ul><a class="btn" href="#contact">DISCUSS THIS PACKAGE ↗</a></article>
