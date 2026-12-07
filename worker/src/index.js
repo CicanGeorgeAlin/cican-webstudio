@@ -44,11 +44,11 @@ async function inspectSite(url) {
   const html = await response.text();
   if (html.length > MAX_HTML) throw new Error("The webpage is too large to analyse safely.");
 
-  const extracted = { title: "", description: "", headings: [], text: [], links: [], headingStack: [], skip: 0 };
+  const extracted = { title: "", description: "", headings: [], text: [], links: [], headingStack: [], titleDepth: 0, skip: 0 };
   const handler = {
     element(el) {
       const tag = el.tagName.toLowerCase();
-      if (tag === "title") el.onEndTag(() => {});
+      if (tag === "title") { extracted.titleDepth++; el.onEndTag(() => { extracted.titleDepth = Math.max(0, extracted.titleDepth - 1); }); }
       if (["script","style","noscript","svg","nav","footer","header","form"].includes(tag)) {
         extracted.skip++;
         el.onEndTag(() => { extracted.skip = Math.max(0, extracted.skip - 1); });
