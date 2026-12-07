@@ -29,29 +29,6 @@ function validPublicUrl(value) {
       /^\d{1,3}(\.\d{1,3}){3}$/.test(h) || h.includes(":") || h === "0.0.0.0") return null;
   return u;
 }
-class Extractor {
-  constructor() { this.title = ""; this.description = ""; this.headings = []; this.text = []; this.links = []; this.inTitle = false; this.skip = 0; }
-  element(el) {
-    const tag = el.tagName.toLowerCase();
-    if (tag === "title") this.inTitle = true;
-    if (["script","style","noscript","svg","nav","footer","header","form"].includes(tag)) { this.skip++; el.onEndTag(() => this.skip--); }
-    if (/^h[1-3]$/.test(tag)) el.onEndTag(() => {});
-    if (tag === "meta" && (el.getAttribute("name") || "").toLowerCase() === "description") this.description = (el.getAttribute("content") || "").slice(0, 500);
-    if (tag === "a" && this.links.length < 20) {
-      const href = el.getAttribute("href");
-      if (href && !href.startsWith("#") && !href.toLowerCase().startsWith("javascript:")) this.links.push(href.slice(0, 180));
-    }
-    if (/^h[1-3]$/.test(tag)) el.onEndTag(() => { this._headingEnd = true; });
-  }
-  textChunk(chunk) {
-    const value = chunk.text.replace(/\s+/g, " ").trim();
-    if (!value || this.skip) return;
-    if (this.inTitle) this.title += " " + value;
-    else if (this.text.join(" ").length < 11_000) this.text.push(value);
-  }
-  endTag(tag) { if (tag === "title") this.inTitle = false; }
-  result() { return { title: this.title.trim().slice(0, 180), description: this.description, text: this.text.join(" ").slice(0, 11_000), links: this.links }; }
-}
 async function inspectSite(url) {
   const response = await fetch(url.href, {
     method: "GET", redirect: "manual",
@@ -66,36 +43,51 @@ async function inspectSite(url) {
   if (length > MAX_HTML) throw new Error("The webpage is too large to analyse safely.");
   const html = await response.text();
   if (html.length > MAX_HTML) throw new Error("The webpage is too large to analyse safely.");
-  const data = { title: "", description: "", text: [], links: [], inTitle: false, skip: 0 };
-  const extractor = new Extractor();
-  class Handler {
+
+  const extracted = { title: "", description: "", headings: [], text: [], links: [], headingStack: [], skip: 0 };
+  const handler = {
     element(el) {
       const tag = el.tagName.toLowerCase();
-      if (tag === "title") extractor.inTitle = true;
+      if (tag === "title") el.onEndTag(() => {});
       if (["script","style","noscript","svg","nav","footer","header","form"].includes(tag)) {
-        extractor.skip++;
-        el.onEndTag(() => { extractor.skip = Math.max(0, extractor.skip - 1); if (tag === "title") extractor.inTitle = false; });
+        extracted.skip++;
+        el.onEndTag(() => { extracted.skip = Math.max(0, extracted.skip - 1); });
       }
-      if (tag === "meta" && (el.getAttribute("name") || "").toLowerCase() === "description") extractor.description = (el.getAttribute("content") || "").slice(0,500);
-      if (tag === "a" && extractor.links.length < 20) {
+      if (tag === "meta" && (el.getAttribute("name") || "").toLowerCase() === "description") {
+        extracted.description = (el.getAttribute("content") || "").slice(0, 500);
+      }
+      if (tag === "a" && extracted.links.length < 20) {
         const href = el.getAttribute("href");
-        if (href && !href.startsWith("#") && !href.toLowerCase().startsWith("javascript:")) extractor.links.push(href.slice(0,180));
+        if (href && !href.startsWith("#") && !href.toLowerCase().startsWith("javascript:")) extracted.links.push(href.slice(0, 180));
       }
       if (/^h[1-3]$/.test(tag)) {
-        let captured = "";
-        el.onEndTag(() => { if (captured.trim()) extractor.headings.push(captured.trim().slice(0,160)); });
-        el.on("text", chunk => { if (captured.length < 180) captured += chunk.text; });
+        const heading = { text: "" };
+        extracted.headingStack.push(heading);
+        el.onEndTag(() => {
+          const index = extracted.headingStack.indexOf(heading);
+          if (index !== -1) extracted.headingStack.splice(index, 1);
+          if (heading.text.trim() && extracted.headings.length < 15) extracted.headings.push(heading.text.trim().slice(0, 160));
+        });
       }
-    }
+    },
     text(chunk) {
-      const value = chunk.text.replace(/\s+/g," ").trim();
-      if (!value || extractor.skip) return;
-      if (extractor.inTitle) extractor.title += " " + value;
-      else if (extractor.text.join(" ").length < 11_000) extractor.text.push(value);
+      const value = chunk.text.replace(/\\s+/g, " ").trim();
+      if (!value || extracted.skip) return;
+      if (extracted.headingStack.length) {
+        const current = extracted.headingStack[extracted.headingStack.length - 1];
+        if (current.text.length < 180) current.text += " " + value;
+      }
+      if (extracted.text.join(" ").length < 11_000) extracted.text.push(value);
     }
-  }
-  await new HTMLRewriter().on("*", new Handler()).transform(new Response(html)).text();
-  return { title: extractor.title.trim().slice(0,180), description: extractor.description, headings: extractor.headings.slice(0,15), text: extractor.text.join(" ").slice(0,11_000), links: extractor.links.slice(0,15) };
+  };
+  await new HTMLRewriter().on("*", handler).transform(new Response(html)).text();
+  return {
+    title: extracted.title.trim().slice(0, 180),
+    description: extracted.description,
+    headings: extracted.headings.slice(0, 15),
+    text: extracted.text.join(" ").slice(0, 11_000),
+    links: extracted.links.slice(0, 15)
+  };
 }
 function parseModelText(raw) {
   const text = typeof raw === "string" ? raw : (raw?.response || "");
